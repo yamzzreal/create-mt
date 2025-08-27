@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daftar Akun</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f2f;
+      color: #00ffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .register-box {
+      background: #001d3d;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ffff;
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background: #002b5c;
+      color: #00ffff;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00ffff;
+      color: #001d3d;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00cccc;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      color: #00ffff;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tampilan kode akses -->
+  <div class="register-box" id="accessBox">
+    <h2>Masukkan Kode Akses</h2>
+    <input type="password" id="accessCode" placeholder="Kode Akses" />
+    <button onclick="verifyAccessCode()">Lanjut</button>
+  </div>
+
+  <!-- Tampilan form pendaftaran -->
+  <div class="register-box" id="registerBox" style="display: none;">
+    <h2>Buat Akun Baru</h2>
+    <input type="text" id="newUsername" placeholder="Username Baru" />
+    <input type="password" id="newPassword" placeholder="Password Baru" />
+    <input type="text" id="telegram" placeholder="Telegram Anda (Opsional)" />
+    <button onclick="handleRegister()">Daftar</button>
+    <a href="login.html">Sudah punya akun? Login</a>
+  </div>
+
+  <script>
+    // Kode akses yang diizinkan
+    const ACCESS_CODE = "CURUTBOS"; // Ganti sesuai kebutuhan
+
+    // Fungsi verifikasi kode akses
+    function verifyAccessCode() {
+      const inputCode = document.getElementById("accessCode").value.trim();
+      if (inputCode === ACCESS_CODE) {
+        document.getElementById("accessBox").style.display = "none";
+        document.getElementById("registerBox").style.display = "block";
+      } else {
+        alert("Kode akses salah.");
+      }
+    }
+
+    // URL dan API Key JSONBin.io
+    const BIN_URL = "https://api.jsonbin.io/v3/b/68ae974c43b1c97be92c8247";
+    const MASTER_KEY = "$2a$10$h.WSePKur31d9XtUKrWkwuJeLQM0wFW52UcdNET0UIEwAe51nIuA2";
+
+    // Fungsi untuk proses pendaftaran
+    async function handleRegister() {
+      const username = document.getElementById('newUsername').value.trim();
+      const password = document.getElementById('newPassword').value.trim();
+      const telegram = document.getElementById('telegram').value.trim();
+
+      if (!username || !password) {
+        alert("Isi semua data!");
+        return;
+      }
+
+      try {
+        const res = await fetch(BIN_URL, {
+          headers: { "X-Master-Key": MASTER_KEY }
+        });
+
+        const data = await res.json();
+        const users = data.record;
+
+        const exists = users.find(user => user.username === username);
+        if (exists) {
+          alert("Username sudah digunakan.");
+          return;
+        }
+
+        users.push({ username, password, telegram });
+
+        const update = await fetch(BIN_URL, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": MASTER_KEY
+          },
+          body: JSON.stringify(users)
+        });
+
+        if (update.ok) {
+          alert("Akun berhasil dibuat. Silakan login.");
+          window.location.href = "login.html";
+        } else {
+          alert("Gagal menyimpan akun.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Terjadi kesalahan saat pendaftaran.");
+      }
+    }
+  </script>
+</body>
+</html>

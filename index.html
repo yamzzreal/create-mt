@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0f2f;
+      color: #00ffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-box {
+      background: #001d3d;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px #00ffff;
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      background: #002b5c;
+      color: #00ffff;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #00ffff;
+      color: #001d3d;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00cccc;
+    }
+    a {
+      display: block;
+      margin-top: 15px;
+      color: #00ffff;
+      font-size: 14px;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Silahkan Login</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="handleLogin()">Masuk</button>
+    <a href="register.html">Belum punya akun? Daftar</a>
+  </div>
+
+  <script>
+    async function handleLogin() {
+      const inputUser = document.getElementById('username').value.trim();
+      const inputPass = document.getElementById('password').value.trim();
+
+      const BIN_URL = "https://api.jsonbin.io/v3/b/68ae974c43b1c97be92c8247"; // Ganti dengan BIN kamu
+      const MASTER_KEY = "$2a$10$h.WSePKur31d9XtUKrWkwuJeLQM0wFW52UcdNET0UIEwAe51nIuA2";
+
+      try {
+        const response = await fetch(BIN_URL, {
+          headers: {
+            "X-Master-Key": MASTER_KEY
+          }
+        });
+
+        const data = await response.json();
+        const users = data.record; // array of users
+
+        const found = users.find(u => u.username === inputUser && u.password === inputPass);
+
+        if (found) {
+          alert("Login berhasil!");
+          window.location.href = "main.html";
+        } else {
+          alert("Username atau password salah.");
+        }
+      } catch (err) {
+        console.error(err);
+        alert("Terjadi kesalahan saat login.");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WEB CREATE MT BAND FC</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+  body {
+    margin: 0;
+    background: #0a0f2f;
+    font-family: 'Orbitron', sans-serif;
+    color: #00ffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .container {
+    background: rgba(2, 15, 36, 0.9);
+    border-radius: 15px;
+    padding: 30px 40px;
+    box-shadow: 0 0 15px #00ffff, 0 0 30px #00ffff inset;
+    width: 320px;
+    text-align: center;
+  }
+  h1 {
+    color: #00ffff;
+    font-size: 24px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+    text-shadow:
+      0 0 5px #00ffff,
+      0 0 10px #00ffff,
+      0 0 20px #00ffff;
+  }
+  h2 {
+    color: #ff004d;
+    font-size: 20px;
+    margin: 0 0 20px 0;
+    text-shadow:
+      0 0 5px #ff004d,
+      0 0 10px #ff004d;
+  }
+  p.instruction {
+    color: #66ffff;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #001822;
+    color: #00ffff;
+    box-shadow: 0 0 8px #00ffff inset;
+    margin-bottom: 20px;
+    cursor: pointer;
+  }
+  select option {
+    background: #001822;
+    color: #00ffff;
+  }
+  button {
+    width: 100%;
+    background: linear-gradient(90deg, #ff004d, #cc003d);
+    border: none;
+    padding: 12px 0;
+    font-size: 18px;
+    color: white;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow:
+      0 0 8px #ff004d,
+      0 0 15px #ff004d inset;
+    transition: background 0.3s ease;
+  }
+  button:hover {
+    background: linear-gradient(90deg, #cc003d, #ff004d);
+  }
+  .note {
+    font-size: 12px;
+    color: #0099cc;
+    margin-top: 20px;
+    user-select: none;
+  }
+  .promo-text {
+    margin-top: 25px;
+    text-align: left;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: #00ffea;
+    white-space: pre-wrap;
+    background: #001822cc;
+    border-radius: 10px;
+    padding: 15px;
+    max-height: 250px;
+    overflow-y: auto;
+    box-shadow:
+      0 0 15px #00ffff;
+  }
+  /* Telegram button bottom right */
+  .telegram-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0088cc;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #00c0ff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s ease;
+  }
+  .telegram-btn:hover {
+    background: #00aaff;
+  }
+  .telegram-btn svg {
+    width: 24px;
+    height: 24px;
+    fill: white;
+  }
+  /* Copy button style */
+  #copyBtn {
+    margin-top: 15px;
+    display: none;
+    background: linear-gradient(90deg, #00ffff, #0099cc);
+    color: #002233;
+    font-weight: bold;
+    border-radius: 8px;
+    padding: 10px 0;
+    cursor: pointer;
+    box-shadow:
+      0 0 8px #00ffff,
+      0 0 15px #0099cc inset;
+    border: none;
+    width: 100%;
+    font-size: 16px;
+    transition: background 0.3s ease;
+  }
+  #copyBtn:hover {
+    background: linear-gradient(90deg, #0099cc, #00ffff);
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>WEB CREATE MT BAND FC</h1>
+    <h2>BY YAMZZ OFFC</h2>
+    <p class="instruction">Masukan data sesuai pilihan</p>
+
+    <select id="mtSelect">
+      <option value="">-- PILIH MT --</option>
+      <option value="mt1">MT 1</option>
+      <option value="mt2">MT 2</option>
+      <option value="mt3">MT 3</option>
+    </select>
+
+    <button id="createBtn">CREATE MT</button>
+
+    <button id="copyBtn" title="Salin teks promo">SALIN TEKS</button>
+
+    <p class="note">NOTE: METHODE INI HANYA UNTUK PENGGUNA WHATSAPP FAKE CHAT</p>
+
+    <div id="promoText" class="promo-text"></div>
+  </div>
+
+  <div class="telegram-btn" title="Telegram">
+    <a href="https://t.me/yourchannel" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M22.5 3.5L2.5 10.5l6.2 2.1 1.8 5.3 2.9-4.1 5.5 4 2.2-17z"></path>
+      </svg>
+    </a>
+  </div>
+
+  <script>
+    const promoContentMT3 =`
+    👋Olá, usuários do WhatsApp, eu sou Society e quero convidá-los para jogar no meu site de caça-níqueis MAHJONG288 online🎰🔥
+
+Por que estou convidando vocês?🤔
+Quero que todos os usuários do WhatsApp possam ganhar dinheiro facilmente💸🤑
+Só jogando caça-níqueis MAHJONG288online, você pode ganhar até milhões em dinheiro real💰🔥
+
+Também estamos oferecendo prêmios para novos usuários👤🎁
+🔥 Um bônus de saldo de $10 no primeiro cadastro💸
+🔥 Bônus de depósito de 50%💯
+🔥 Um único depósito é garantido com vários saques🤑
+
+Muitos usuários do WhatsApp já se cadastraram no meu site de caça-níqueis MAHJONG288 online👥🔥
+Cadastre-se agora!!!🤑
+
+🤑Aproveite as vantagens de jogar apenas com seu celular🤑💸
+Clique no link para jogar no meu caça-níqueis online Site MAHJONG288 🎰
+👉🔗 https://mahjong.id.apktodo.io
+Cadastre-se e insira o código SLOTDRAY para obter um saldo grátis 🤑🔥
+
+Para mais informações, visite nosso site oficial 💥
+👉 https://cassino.br
+
+Compartilhe esta mensagem com outros usuários do WhatsApp 👥 e envie uma captura de tela do compartilhamento para o site https://cassino.br 📨 e transferiremos R$ 20 para o seu saldo PIX 🤑💰🔥
+
+Temos uma parceria com o WhatsApp Creator ✅🔥
+Portanto, não se preocupe com o bloqueio da sua conta do WhatsApp pelo sistema 😆🔥
+
+#SLOT #GACOR #WITHDRAW #JACKPOT #BET #DRAYMODS #ANTIRUNGKAD #JAMINANWD #WD #CASINO #BONUS`
+    
+    const promoContentMT1 = `
+🎰💥 JOGOS DE APOSTAS ONLINE – PORTA ABERTA PARA DINHEIRO SEM LIMITES! 💸🔥
+🎉 PREPARE-SE PARA SURPRESAS! Só com o dedo 🖐️ e conexão 📶, você pode GANHAR MUITO todos os dias!
+📍Slots MEGA GAGOS? ✅
+📍Apostas de Futebol AO VIVO? ✅
+📍Cassino Sexy AO VIVO? ✅
+📍Bônus ESTOURANDO? ✅
+📍Saques RÁPIDOS? SUPER ✅✅✅
+🔗 Link do PARAÍSO DAS APOSTAS:
+👉👉 https://buildingartisansguildxmantis88.pages.dev/ 👈👈
+🧨🔥 RECURSOS INSANOS!! 🧨🔥
+🎁 Bônus de Boas-Vindas 100%
+💸 Cashback Diário ILIMITADO
+💎 Reembolso Semanal Garantido
+💰 JACKPOTS de CENTENAS DE MILHARES 💣
+⚡ Depósito & Saque ULTRA RÁPIDO
+👩‍💻 Suporte Online 24 HORAS
+💣 NÃO PRECISA DE MUITO DINHEIRO!
+💣 NEM TEMPO PRA ESPERAR!
+💣 NADA DE COMPLICAÇÃO!
+🎯 É só clicar:
+➡️ https://buildingartisansguildxmantis88.pages.dev/
+➡️ https://buildingartisansguildxmantis88.pages.dev/
+💸📈 POR QUE ESCOLHER NOSSO SITE? 📈💸
+🔒 Seguro & Confiável 💯
+🎰 Jogos Completos & Variados
+⚽ Futebol com Cotações TOP
+🎮 Compatível com TODOS os dispositivos
+📱 Android / iOS / PC – Funciona Liso!
+🚨 CORRE!! Quem se cadastrar agora GANHA BRINDE 🎁 SEM SORTEIO!!
+🌟 Jogue de boa, lucre MUITO! 🌟
+➡️ https://buildingartisansguildxmantis88.pages.dev/
+➡️ https://buildingartisansguildxmantis88.pages.dev/
+➡️ https://buildingartisansguildxmantis88.pages.dev/
+🤑💥 “NÃO FIQUE SÓ VENDO SEUS AMIGOS SACAREM TODO DIA!” 💥🤑
+🔥 AGORA É SUA VEZ DE FATURAR! 🔥
+🎰💸💣 Clique, Jogue, Ganhe — é simples assim!
+🎉🎉🎉
+`;
+
+    const promoContentMT2 = `
+👋 Olá, eu sou Mark Zuckerberg, CEO do Facebook (sim, aquele do Meta 😎).
+Mas hoje eu não vim falar de redes sociais, algoritmo ou metaverso...
+🔥 Hoje eu vim pra te contar um SEGREDO que só os insiders sabem...
+🎰💥 Um site que tá fazendo GERAL lucrar pesado só com o celular na mão!
+📍 O nome? SEKTORPLAY
+👉 Acesse agora: https://tinyurl.com/SektorplayOfficial
+💬 Por que eu tô falando disso?
+Porque no SektorPlay, até quem nunca jogou tá ganhando fácil.
+💸 Esquece programar, esquecer abrir empresa...
+Agora o negócio é jogar, se divertir e encher a carteira! 😍📲
+✨ O que você encontra lá?
+✅ Slots que pagam absurdamente fácil 🎰🔥
+✅ Bônus diário sem enrolação! 🎁💥
+✅ Jogos de Cassino ao vivo, Togel, e Apostas Esportivas ⚽🏀🎲
+✅ Tudo isso com pagamento rápido e suporte top de linha 💳⚡
+✅ Sistema super seguro 🛡️ (Zuckerberg garante... ou quase 😜)
+👀 Até meu time na Meta já se cadastrou escondido só pra tentar a sorte!
+🚀 E olha… alguns já fizeram o dobro do salário só com spin!
+📢 Tá esperando o quê?
+📲 Clica no link abaixo, faz seu cadastro e comece ainda hoje:
+👉 https://tinyurl.com/SektorplayOfficial
+👉 https://tinyurl.com/SektorplayOfficial
+👉 https://tinyurl.com/SektorplayOfficial
+💣 ATENÇÃO: as vagas são limitadas! O servidor pode lotar com tanto acesso!
+Seja rápido e aproveite essa oportunidade de ouro! ✨💸
+🤑 Jogue tranquilo, ganhe pesado, e viva no modo Zuckerberg!
+📲 https://tinyurl.com/SektorplayOfficial
+– Mark Zuckerberg
+`;
+
+    const btn = document.getElementById('createBtn');
+    const select = document.getElementById('mtSelect');
+    const promoText = document.getElementById('promoText');
+    const copyBtn = document.getElementById('copyBtn');
+
+    btn.addEventListener('click', () => {
+      const selected = select.value;
+      if (!selected) {
+        alert('Silakan pilih MT terlebih dahulu.');
+        promoText.textContent = '';
+        copyBtn.style.display = 'none';
+        return;
+      }
+
+      if (selected === 'mt1') {
+        promoText.textContent = promoContentMT1;
+        copyBtn.style.display = 'block';
+      } else if (selected === 'mt2') {
+        promoText.textContent = promoContentMT2;
+        copyBtn.style.display = 'block';
+      } else if (selected === 'mt3') {
+        promoText.textContent = promoContentMT3;
+        copyBtn.style.display = 'block';      
+      } else {
+        promoText.textContent = '';
+        copyBtn.style.display = 'none';
+        alert('MT selain MT 1 dan MT 2 belum ada promo.');
+      }
+    });
+
+    copyBtn.addEventListener('click', () => {
+      if (!promoText.textContent.trim()) return;
+      navigator.clipboard.writeText(promoText.textContent)
+        .then(() => {
+          copyBtn.textContent = 'Teks Disalin!';
+          setTimeout(() => (copyBtn.textContent = 'SALIN TEKS'), 2000);
+        })
+        .catch(() => {
+          alert('Gagal menyalin teks, coba lagi.');
+        });
+    });
+  </script>
+</body>
+</html>
